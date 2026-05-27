@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PPS Report Filters – Quick Reference</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: #222;
+    background: #fff;
+    padding: 16px 20px;
+  }
+
+  /* ── HEADER ── */
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid #005A8E;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .page-header h1 { font-size: 18px; color: #005A8E; font-weight: 700; }
+  .page-header .subtitle { font-size: 11px; color: #666; margin-top: 2px; }
+  .badge {
+    background: #005A8E;
+    color: #fff;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  /* ── LAYOUT ── */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .col-span-2 { grid-column: span 2; }
+
+  /* ── SECTIONS ── */
+  .section {
+    background: #F8FAFC;
+    border: 1px solid #D0DDE8;
+    border-radius: 5px;
+    padding: 8px 10px;
+  }
+  .section h2 {
+    font-size: 11px;
+    font-weight: 700;
+    color: #005A8E;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #C5D8E8;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+  .section h3 {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #333;
+    margin: 6px 0 3px;
+  }
+
+  /* ── TABLES ── */
+  table { width: 100%; border-collapse: collapse; font-size: 10.5px; }
+  th {
+    background: #005A8E;
+    color: #fff;
+    padding: 3px 6px;
+    text-align: left;
+    font-weight: 600;
+  }
+  td { padding: 3px 6px; border-bottom: 1px solid #E3EBF2; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #EEF4FA; }
+
+  /* ── SMART DATES GRID ── */
+  .sd-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    margin-top: 4px;
+  }
+  .sd-chip {
+    background: #E3F0FA;
+    border: 1px solid #B0CCE0;
+    border-radius: 3px;
+    padding: 2px 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 9.5px;
+    color: #00457A;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  /* ── CALLOUTS ── */
+  .callout {
+    border-left: 3px solid #E07A00;
+    background: #FFF8EE;
+    padding: 5px 8px;
+    border-radius: 0 4px 4px 0;
+    margin-top: 6px;
+    font-size: 10px;
+    color: #5A3A00;
+  }
+  .callout strong { color: #B85E00; }
+
+  .tip {
+    border-left: 3px solid #2A8A3E;
+    background: #F0FAF2;
+    padding: 5px 8px;
+    border-radius: 0 4px 4px 0;
+    margin-top: 6px;
+    font-size: 10px;
+    color: #1A4A28;
+  }
+  .tip strong { color: #1E6B30; }
+
+  /* ── CODE EXAMPLES ── */
+  .example-block {
+    background: #1E2A38;
+    color: #A8D8F0;
+    border-radius: 3px;
+    padding: 5px 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 9.5px;
+    margin-top: 5px;
+    line-height: 1.7;
+  }
+  .example-block .comment { color: #6A8FA8; font-style: italic; }
+  .example-block .var { color: #FFD080; font-weight: bold; }
+  .example-block .op { color: #80FFB0; }
+
+  /* ── FILTER TYPE PILLS ── */
+  .pill-row { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
+  .pill {
+    border-radius: 12px;
+    padding: 2px 9px;
+    font-size: 10px;
+    font-weight: 600;
+    border: 1px solid;
+  }
+  .pill-global  { background:#E8F2FF; color:#00457A; border-color:#8AAFD0; }
+  .pill-column  { background:#FFF0E0; color:#7A3A00; border-color:#D0A060; }
+  .pill-custom  { background:#F0F8F0; color:#1A501A; border-color:#70A870; }
+  .pill-report  { background:#F5E8FF; color:#4A0A7A; border-color:#AA70D0; }
+
+  /* ── STEPS ── */
+  .steps { list-style: none; padding: 0; margin-top: 4px; }
+  .steps li {
+    display: flex;
+    gap: 6px;
+    padding: 2px 0;
+    align-items: flex-start;
+    font-size: 10.5px;
+    border-bottom: 1px dotted #D0DDE8;
+  }
+  .steps li:last-child { border-bottom: none; }
+  .step-num {
+    background: #005A8E;
+    color: #fff;
+    border-radius: 50%;
+    min-width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: bold;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── FOOTER ── */
+  .page-footer {
+    margin-top: 12px;
+    border-top: 2px solid #005A8E;
+    padding-top: 5px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.5px;
+    color: #888;
+  }
+
+  code {
+    background: #E3EEF7;
+    border-radius: 2px;
+    padding: 0 3px;
+    font-family: 'Courier New', monospace;
+    font-size: 9.5px;
+    color: #00457A;
+  }
+
+  @media print {
+    body { padding: 8px 12px; }
+    .page-header { margin-bottom: 8px; }
+    .grid { gap: 7px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════ HEADER -->
+<div class="page-header">
+  <div>
+    <h1>PPS Report Filters — Quick Reference</h1>
+    <div class="subtitle">Using the Filters Icon &nbsp;|&nbsp; Smart Dates &nbsp;|&nbsp; Saving &amp; Exporting Views</div>
+  </div>
+  <div class="badge">LKC Training &nbsp;·&nbsp; May 2026</div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ GRID -->
+<div class="grid">
+
+  <!-- ── COL 1: Filter Operators ── -->
+  <div class="section">
+    <h2>Filter Operators (Symbols)</h2>
+    <table>
+      <tr><th>Symbol</th><th>Meaning</th></tr>
+      <tr><td><code>=</code></td><td>Exactly equals this value</td></tr>
+      <tr><td><code>!=</code></td><td>Does NOT equal this value</td></tr>
+      <tr><td><code>starts with</code></td><td>Entry begins with…</td></tr>
+      <tr><td><code>not starts with</code></td><td>Entry does NOT begin with…</td></tr>
+      <tr><td><code>like</code></td><td>Entry contains…</td></tr>
+      <tr><td><code>not like</code></td><td>Entry does NOT contain…</td></tr>
+      <tr><td><code>&lt;</code></td><td>Less than (before date)</td></tr>
+      <tr><td><code>&gt;</code></td><td>Greater than (after date)</td></tr>
+      <tr><td><code>&lt;=</code></td><td>Less than or equal to</td></tr>
+      <tr><td><code>&gt;=</code></td><td>Greater than or equal to</td></tr>
+      <tr><td><code>is null</code></td><td>Field is blank/empty</td></tr>
+      <tr><td><code>is not null</code></td><td>Field has a value</td></tr>
+      <tr><td><code>in</code></td><td>Includes this value</td></tr>
+      <tr><td><code>not in</code></td><td>Does not include this value</td></tr>
+      <tr><td><code>between</code></td><td>Between two values (numbers/dates only)</td></tr>
+    </table>
+
+    <div class="callout">
+      <strong>⚠ Between only works with numbers &amp; dates</strong> — not alphabetical values.
+    </div>
+  </div>
+
+  <!-- ── COL 2: Filter Types ── -->
+  <div class="section">
+    <h2>Filter Types &amp; Where to Find Them</h2>
+
+    <h3><span class="pill pill-global">Global</span></h3>
+    <p style="margin-top:4px;">Access via the <strong>funnel icon</strong> → Global tab. Filters by date range, time period, and employee(s). Best for scoping the whole report at once.</p>
+    <ul style="margin: 4px 0 0 14px; font-size:10.5px; line-height:1.6;">
+      <li>Date: choose <em>Type</em> + <em>Date Range</em> → Apply</li>
+      <li>Employee: Browse → select individuals, groups, or profiles</li>
+      <li>Advanced Filter: build criteria with operators</li>
+      <li>Saved Lists: reuse saved employee selections</li>
+    </ul>
+
+    <h3 style="margin-top:8px;"><span class="pill pill-column">Column</span></h3>
+    <p style="margin-top:4px;">Access via the <strong>funnel icon</strong> → Column tab, or click inline above a column. Restricts data by column value. <em>Not saved on log-out</em> — use Save View to keep.</p>
+
+    <h3 style="margin-top:8px;"><span class="pill pill-custom">Custom</span></h3>
+    <p style="margin-top:4px;">Access via the <strong>funnel icon</strong> → Custom tab. Build multi-layered column conditions. Toggle on/off with the slider in the Custom Filter pill.</p>
+
+    <h3 style="margin-top:8px;"><span class="pill pill-report">Report Filters (Pivot)</span></h3>
+    <p style="margin-top:4px;">In Insights Explorer pivot tables: drag fields to Report Filters → appear as pill buttons. Filter By <em>Labels</em> (individual selection) or <em>Values</em> (operator + text). Can also filter by <em>Metrics</em> (Top/Bottom/=/>=/etc.).</p>
+  </div>
+
+  <!-- ── COL 3: Smart Dates ── -->
+  <div class="section">
+    <h2>Smart Date Variables</h2>
+    <p style="margin-bottom:5px; font-size:10.5px;">Type these directly into a date filter field. Uses the <strong>logged-in user's timezone</strong>, not UTC.</p>
+    <div class="sd-grid">
+      <div class="sd-chip">${today}</div>
+      <div class="sd-chip">${yesterday}</div>
+      <div class="sd-chip">${tomorrow}</div>
+      <div class="sd-chip">${lastweek}</div>
+      <div class="sd-chip">${lastmonth}</div>
+      <div class="sd-chip">${lastyear}</div>
+      <div class="sd-chip">${currentweek}</div>
+      <div class="sd-chip">${currentmonth}</div>
+      <div class="sd-chip">${currentyear}</div>
+      <div class="sd-chip">${nextweek}</div>
+      <div class="sd-chip">${nextmonth}</div>
+      <div class="sd-chip">${nextyear}</div>
+    </div>
+
+    <div class="callout" style="margin-top:8px;">
+      <strong>⚠ Don't use = with month/week/year vars</strong><br>
+      <code>= ${currentmonth}</code> only pulls the 1st day of the month.<br>
+      Use <code>&gt;=</code>, <code>&lt;=</code>, or <code>between</code> instead.
+    </div>
+
+    <h3 style="margin-top:8px;">Common Patterns</h3>
+    <div class="example-block">
+<span class="comment">// All of this month so far</span>
+<span class="op">&gt;=</span> <span class="var">${currentmonth}</span>  AND  <span class="op">&lt;=</span> <span class="var">${today}</span>
+
+<span class="comment">// Entire current month (start to end)</span>
+between <span class="var">${currentmonth}</span>;<span class="var">${nextmonth}</span>
+
+<span class="comment">// Remaining months this year</span>
+between <span class="var">${nextmonth}</span>;<span class="var">${nextyear}</span>
+
+<span class="comment">// All of last month</span>
+between <span class="var">${lastmonth}</span>;<span class="var">${currentmonth}</span>
+
+<span class="comment">// Year to date</span>
+between <span class="var">${currentyear}</span>;<span class="var">${today}</span>
+    </div>
+
+    <div class="tip" style="margin-top:6px;">
+      <strong>💡 Between syntax:</strong> separate two variables with a semicolon — <code>between ${var1};${var2}</code>
+    </div>
+  </div>
+
+  <!-- ── ROW 2: Saving Views (span 2) ── -->
+  <div class="section col-span-2">
+    <h2>Saving Views &amp; Exporting</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+
+      <div>
+        <h3>Save a Report View</h3>
+        <ol class="steps">
+          <li><span class="step-num">1</span> Set your filters, columns, and sorting the way you want</li>
+          <li><span class="step-num">2</span> Click <strong>Actions (…)</strong> → <strong>Save View As</strong></li>
+          <li><span class="step-num">3</span> Enter a name (+ optional description/tag)</li>
+          <li><span class="step-num">4</span> Optionally set as default or share with employees/groups</li>
+          <li><span class="step-num">5</span> Click <strong>Save</strong></li>
+        </ol>
+        <p style="margin-top:5px; font-size:10.5px;">Access saved views: <strong>My Info → My Reports → My Saved Reports</strong>, or use the <em>Saved</em> drop-down above report columns.</p>
+        <div class="tip">
+          <strong>💡 Save View</strong> overwrites the current view.<br>
+          <strong>Save View As</strong> creates a new named copy.
+        </div>
+      </div>
+
+      <div>
+        <h3>Export Options</h3>
+        <p style="font-size:10.5px; margin-bottom:5px;">Actions (…) → <strong>Export</strong></p>
+        <table>
+          <tr><th>Format</th><th>Notes</th></tr>
+          <tr><td><strong>CSV</strong></td><td>Standard comma-separated, values quoted</td></tr>
+          <tr><td><strong>CSV (No Quotes)</strong></td><td>Removes quotes; watch for commas in data</td></tr>
+          <tr><td><strong>Excel</strong></td><td>Best for sharing with formatted spreadsheet</td></tr>
+          <tr><td><strong>PDF</strong></td><td>Formatted for printing/distribution</td></tr>
+          <tr><td><strong>HTML / XML</strong></td><td>For integrations or web use</td></tr>
+          <tr><td><strong>Text (.TXT)</strong></td><td>Plain text; uncheck header/footer to remove blank line</td></tr>
+        </table>
+        <div class="tip" style="margin-top:6px;">
+          <strong>💡 Deliver To:</strong> Send directly to a printer, email, or Google Drive via Actions → Export → Deliver To.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── ROW 2 COL 3: Quick Tips ── -->
+  <div class="section">
+    <h2>Quick Tips &amp; Gotchas</h2>
+
+    <h3>Smart Date Known Issues</h3>
+    <p style="font-size:10.5px; margin-top:3px;">Some operator + smart date combinations may not execute correctly. If results look wrong, try an alternate operator or use explicit dates as a workaround. Fixes are planned in future releases.</p>
+
+    <h3 style="margin-top:7px;">Column Filters Don't Persist</h3>
+    <p style="font-size:10.5px; margin-top:3px;">Column filter selections are lost when you log out or change reports. Use <strong>Save View As</strong> to preserve them.</p>
+
+    <h3 style="margin-top:7px;">Sharing Views</h3>
+    <p style="font-size:10.5px; margin-top:3px;">Sharing a link does <em>not</em> grant access — the user still needs the proper security profile permissions. Use <strong>Share With Others</strong> (read-only) or <strong>Share With All</strong> (editable).</p>
+
+    <h3 style="margin-top:7px;">Advanced Filter → Share Warning</h3>
+    <p style="font-size:10.5px; margin-top:3px;">When sharing a view built with an Advanced Filter employee selection, the filter expands to a static employee list. Future changes to those employees won't update automatically.</p>
+
+    <h3 style="margin-top:7px;">Search Remembers Selections</h3>
+    <p style="font-size:10.5px; margin-top:3px;">In Browse &amp; Select pop-ups, searching and picking an item remembers it — a second search picks both the first and second item. Use <strong>Clear Selections</strong> to start fresh.</p>
+
+    <div class="callout" style="margin-top:7px;">
+      <strong>⚠ Pivot Filter By = Labels vs. Values</strong><br>
+      Labels = pick specific list items.<br>
+      Values = use an operator + text (e.g., Starts With "A").
+    </div>
+  </div>
+
+</div><!-- /grid -->
+
+<!-- ══════════════════════════════════════════════════════════ FOOTER -->
+<div class="page-footer">
+  <span>PPS Report Filters Quick Reference &nbsp;·&nbsp; For internal LKC associate use</span>
+  <span>May 2026 &nbsp;·&nbsp; Source: PPS Help Documentation</span>
+</div>
+
+</body>
+</html>
